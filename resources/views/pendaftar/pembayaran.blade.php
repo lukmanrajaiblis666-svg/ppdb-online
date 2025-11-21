@@ -26,17 +26,45 @@
                     <h5>Info Pendaftar</h5>
                 </div>
                 <div class="card-body">
-                    <p><strong>Nama:</strong> {{ $pendaftar->dataSiswa->nama ?? '-' }}</p>
-                    <p><strong>No. Pendaftaran:</strong> {{ $pendaftar->no_pendaftaran }}</p>
-                    <p><strong>Jurusan:</strong> {{ $pendaftar->jurusan->nama ?? '-' }}</p>
-                    <p><strong>Status:</strong> 
-                        <span class="badge bg-success">{{ $pendaftar->status }}</span>
-                    </p>
+                    <table class="table table-sm">
+                        <tr>
+                            <td class="fw-bold">Nama</td>
+                            <td>{{ $pendaftar->dataSiswa->nama ?? $pendaftar->user->nama ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">No. Pendaftaran</td>
+                            <td><span class="badge bg-primary">{{ $pendaftar->no_pendaftaran }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">NIK</td>
+                            <td>{{ $pendaftar->dataSiswa->nik ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">NISN</td>
+                            <td>{{ $pendaftar->dataSiswa->nisn ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Jurusan</td>
+                            <td>{{ $pendaftar->jurusan->nama ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Gelombang</td>
+                            <td>{{ $pendaftar->gelombang->nama ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Status</td>
+                            <td><span class="badge bg-success">{{ $pendaftar->status }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Tanggal Daftar</td>
+                            <td>{{ $pendaftar->created_at->format('d/m/Y H:i') }}</td>
+                        </tr>
+                    </table>
                 </div>
             </div>
 
             <!-- Rincian Biaya -->
-            <div class="card card-custom">
+            <div class="card card-custom mb-3">
                 <div class="card-header">
                     <h5>Rincian Biaya</h5>
                 </div>
@@ -49,9 +77,36 @@
                     <div class="alert alert-info">
                         <small>
                             <strong>Opsi Pembayaran:</strong><br>
-                            • DP: Minimal Rp 100.000<br>
-                            • Cicil: Sesuai kemampuan<br>
+                            • DP: Minimal Rp {{ number_format($totalBiaya * 0.2) }} (20%)<br>
+                            • Cicil: Minimal Rp 50.000<br>
                             • Lunas: Rp {{ number_format($totalBiaya) }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Rekening -->
+            <div class="card card-custom">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">🏦 Rekening Pembayaran</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Bank BCA</strong><br>
+                        <span class="h5 text-primary">1234567890</span><br>
+                        <small class="text-muted">a.n. SMK Bakti Nusantara</small>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Bank Mandiri</strong><br>
+                        <span class="h5 text-primary">9876543210</span><br>
+                        <small class="text-muted">a.n. SMK Bakti Nusantara</small>
+                    </div>
+                    <div class="alert alert-warning">
+                        <small>
+                            <strong>⚠️ Penting:</strong><br>
+                            • Transfer sesuai nominal yang dipilih<br>
+                            • Simpan bukti transfer<br>
+                            • Upload bukti di form sebelah
                         </small>
                     </div>
                 </div>
@@ -60,6 +115,7 @@
 
         <!-- Form Pembayaran -->
         <div class="col-md-8">
+            @if($pendaftar->status != 'PAID')
             <div class="card card-custom mb-4">
                 <div class="card-header">
                     <h5>Form Pembayaran</h5>
@@ -95,14 +151,52 @@
                         </div>
                         
                         <div class="mb-3">
+                            <label class="form-label">Bank Tujuan Transfer</label>
+                            <select name="bank_tujuan" class="form-select" required>
+                                <option value="">Pilih Bank Tujuan</option>
+                                <option value="BCA">BCA - 1234567890</option>
+                                <option value="MANDIRI">Mandiri - 9876543210</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
                             <label class="form-label">Keterangan (Opsional)</label>
                             <textarea name="keterangan" class="form-control" rows="3" placeholder="Catatan tambahan..."></textarea>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary-custom">Submit Pembayaran</button>
+                        <div class="alert alert-info">
+                            <small>
+                                <strong>📝 Langkah-langkah:</strong><br>
+                                1. Transfer ke rekening yang dipilih<br>
+                                2. Pilih jenis dan masukkan jumlah pembayaran<br>
+                                3. Upload bukti transfer<br>
+                                4. Submit untuk verifikasi
+                            </small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            💳 Submit Pembayaran
+                        </button>
                     </form>
                 </div>
             </div>
+            @else
+            <div class="card card-custom mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">✅ Pembayaran Selesai</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="py-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                        <h4 class="mt-3 text-success">Pembayaran Berhasil!</h4>
+                        <p class="text-muted">Pembayaran Anda telah diverifikasi dan diterima.</p>
+                        <div class="alert alert-success mt-3">
+                            <strong>🎉 Selamat!</strong> Status pendaftaran Anda sudah <strong>LUNAS</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
 
             <!-- Riwayat Pembayaran -->
             @if($pembayaran->count() > 0)
@@ -162,11 +256,12 @@ function updateJumlahBayar() {
     const jumlahInput = document.getElementById('jumlahBayar');
     const infoJumlah = document.getElementById('infoJumlah');
     const totalBiaya = {{ $totalBiaya }};
+    const minDP = Math.floor(totalBiaya * 0.2);
     
     if (jenis === 'DP') {
-        jumlahInput.min = 100000;
-        jumlahInput.value = 100000;
-        infoJumlah.textContent = 'Minimal Rp 100.000';
+        jumlahInput.min = minDP;
+        jumlahInput.value = minDP;
+        infoJumlah.textContent = 'Minimal Rp ' + minDP.toLocaleString() + ' (20%)';
     } else if (jenis === 'LUNAS') {
         jumlahInput.min = totalBiaya;
         jumlahInput.value = totalBiaya;

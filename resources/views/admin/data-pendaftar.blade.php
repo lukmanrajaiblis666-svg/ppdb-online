@@ -15,8 +15,14 @@
 <div class="row">
     <div class="col-12">
         <div class="card card-custom">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="card-title mb-0">📋 Daftar Pendaftar</h5>
+                <div class="d-flex gap-2">
+                    <form method="GET" class="d-flex">
+                        <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari nama/no pendaftaran..." value="{{ request('search') }}">
+                        <button type="submit" class="btn btn-sm btn-primary ms-2">🔍</button>
+                    </form>
+                </div>
             </div>
             <div class="card-body">
                 @if(isset($pendaftars) && $pendaftars->count() > 0)
@@ -73,11 +79,13 @@
                                         {{ $pendaftar->created_at ? $pendaftar->created_at->format('d/m/Y H:i') : 'N/A' }}
                                     </td>
                                     <td>
-                                        <button class="btn btn-sm btn-outline-primary">👁️ Detail</button>
-                                        @if($pendaftar->status == 'SUBMIT')
-                                            <button class="btn btn-sm btn-outline-success">✅ Terima</button>
-                                            <button class="btn btn-sm btn-outline-danger">❌ Tolak</button>
-                                        @endif
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-xs btn-outline-primary" onclick="showDetail({{ $pendaftar->id }})" style="font-size: 0.7rem; padding: 0.2rem 0.4rem;">👁️</button>
+                                            @if($pendaftar->status == 'SUBMIT')
+                                                <button class="btn btn-xs btn-outline-success" onclick="verifikasi({{ $pendaftar->id }}, 'approve')" style="font-size: 0.7rem; padding: 0.2rem 0.4rem;">✅</button>
+                                                <button class="btn btn-xs btn-outline-danger" onclick="verifikasi({{ $pendaftar->id }}, 'reject')" style="font-size: 0.7rem; padding: 0.2rem 0.4rem;">❌</button>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                                 @endforeach
@@ -89,10 +97,98 @@
                         <p class="text-muted">📭 Belum ada data pendaftar</p>
                     </div>
                 @endif
+                
+                @if(isset($pendaftars) && method_exists($pendaftars, 'links'))
+                <div class="d-flex justify-content-center mt-4">
+                    {{ $pendaftars->appends(request()->query())->links('custom.pagination') }}
+                </div>
+                @endif
             </div>
         </div>
     </div>
 </div>
 
+<!-- Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detail Pendaftar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailContent">
+                <div class="text-center">
+                    <div class="spinner-border" role="status"></div>
+                    <p>Memuat data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Verifikasi Modal -->
+<div class="modal fade" id="verifikasiModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="verifikasiTitle">Verifikasi Pendaftar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="verifikasiForm" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <input type="hidden" name="action" id="verifikasiAction">
+                    <div class="mb-3">
+                        <label class="form-label">Keterangan (Opsional)</label>
+                        <textarea name="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan..."></textarea>
+                    </div>
+                    <div class="alert alert-info" id="verifikasiInfo"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn" id="verifikasiBtn">Proses</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 @endsection
+
+@push('scripts')
+<script>
+function showDetail(id) {
+    const modal = new bootstrap.Modal(document.getElementById('detailModal'));
+    modal.show();
+    
+    const detailContent = document.getElementById('detailContent');
+    detailContent.innerHTML = '<div class="text-center"><div class="spinner-border" role="status"></div><p>Memuat data...</p></div>';
+    
+    fetch(`/admin/detail-pendaftar/${id}`)
+        .then(response => response.text())
+        .then(html => {
+            detailContent.innerHTML = html;
+        })
+        .catch(error => {
+            detailContent.innerHTML = '<div class="alert alert-danger">Gagal memuat data</div>';
+        });
+}
+
+function verifikasi(id, action) {
+    const isApprove = action === 'approve';
+    
+    document.getElementById('verifikasiTitle').textContent = isApprove ? 'Terima Pendaftar' : 'Tolak Pendaftar';
+    document.getElementById('verifikasiAction').value = action;
+    document.getElementById('verifikasiInfo').textContent = isApprove ? 'Pendaftar akan diterima dan dapat melanjutkan ke tahap pembayaran.' : 'Pendaftar akan ditolak dan tidak dapat melanjutkan.';
+    
+    const btn = document.getElementById('verifikasiBtn');
+    btn.className = 'btn ' + (isApprove ? 'btn-success' : 'btn-danger');
+    btn.textContent = isApprove ? 'Terima' : 'Tolak';
+    
+    document.getElementById('verifikasiForm').action = `/admin/verifikasi-adm/${id}`;
+    
+    const modal = new bootstrap.Modal(document.getElementById('verifikasiModal'));
+    modal.show();
+}
+</script>
+@endpush

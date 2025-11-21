@@ -19,6 +19,7 @@ class Pembayaran extends Model
         'sisa_bayar',
         'status',
         'bukti_transfer',
+        'bank_tujuan',
         'keterangan',
         'tanggal_bayar'
     ];

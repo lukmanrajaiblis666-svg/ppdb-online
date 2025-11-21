@@ -25,9 +25,11 @@ class LoginController extends Controller
         
         switch ($user->role) {
             case 'admin':
-            case 'verifikator_adm':
-            case 'keuangan':
                 return '/admin/dashboard';
+            case 'verifikator_adm':
+                return '/verifikator/dashboard';
+            case 'keuangan':
+                return '/keuangan/dashboard';
             case 'kepsek':
             case 'manajemen':
                 return '/manajemen/dashboard';

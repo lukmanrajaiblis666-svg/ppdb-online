@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
 
         // Create default users
         User::create([
-            'name' => 'Administrator',
+            'nama' => 'Administrator',
             'email' => 'admin@ppdb.sch.id',
             'password' => Hash::make('password'),
             'role' => 'admin',
@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Verifikator',
+            'nama' => 'Verifikator',
             'email' => 'verifikator@ppdb.sch.id',
             'password' => Hash::make('password'),
             'role' => 'verifikator_adm',
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Keuangan',
+            'nama' => 'Keuangan',
             'email' => 'keuangan@ppdb.sch.id',
             'password' => Hash::make('password'),
             'role' => 'keuangan',

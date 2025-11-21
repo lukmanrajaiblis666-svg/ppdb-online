@@ -13,17 +13,19 @@ class PendaftarBerkas extends Model
 
     protected $fillable = [
         'pendaftar_id',
-        'jenis',
+        'jenis_berkas',
         'nama_file',
-        'url',
+        'file_path',
         'ukuran_kb',
-        'valid',
-        'catatan'
+        'status',
+        'catatan',
+        'verified_by',
+        'verified_at'
     ];
 
     protected $casts = [
-        'valid' => 'boolean',
-        'ukuran_kb' => 'decimal:2'
+        'ukuran_kb' => 'decimal:2',
+        'verified_at' => 'datetime'
     ];
 
     public function pendaftar()

@@ -16,4 +16,9 @@ class Wilayah extends Model
         'kelurahan',
         'kodepos'
     ];
+
+    public function getNamaAttribute()
+    {
+        return $this->kelurahan . ', ' . $this->kecamatan . ', ' . $this->kabupaten;
+    }
 }

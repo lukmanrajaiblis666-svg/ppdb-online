@@ -6,7 +6,7 @@
 <div class="row">
     <div class="col-12">
         <div class="welcome-banner">
-            <h2 class="mb-2">🎯 Master Jurusan</h2>
+            <h2 class="mb-2">⚙️ Master Data</h2>
             <p class="mb-0">Kelola data jurusan dan kuota penerimaan</p>
         </div>
     </div>

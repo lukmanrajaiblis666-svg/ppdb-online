@@ -10,17 +10,6 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        // Admin
-        User::updateOrCreate(
-            ['email' => 'admin@ppdb.sch.id'],
-            [
-                'name' => 'Administrator',
-                'role' => 'admin',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
-            ]
-        );
-
         // Verifikator
         User::updateOrCreate(
             ['email' => 'verifikator@ppdb.sch.id'],
@@ -29,6 +18,7 @@ class UserSeeder extends Seeder
                 'role' => 'verifikator_adm',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'aktif' => true,
             ]
         );
 
@@ -40,17 +30,19 @@ class UserSeeder extends Seeder
                 'role' => 'keuangan',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'aktif' => true,
             ]
         );
 
-        // Manajemen
+        // Kepala Sekolah
         User::updateOrCreate(
-            ['email' => 'manajemen@ppdb.sch.id'],
+            ['email' => 'kepsek@ppdb.sch.id'],
             [
-                'name' => 'Tim Manajemen',
-                'role' => 'manajemen',
+                'name' => 'Kepala Sekolah',
+                'role' => 'kepsek',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'aktif' => true,
             ]
         );
 
@@ -62,6 +54,7 @@ class UserSeeder extends Seeder
                 'role' => 'pendaftar',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'aktif' => true,
             ]
         );
     }

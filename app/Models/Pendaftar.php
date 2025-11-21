@@ -16,6 +16,11 @@ class Pendaftar extends Model
         'gelombang_id',
         'jurusan_id',
         'status',
+        'status_berkas',
+        'status_pembayaran',
+        'status_penerimaan',
+        'tgl_keputusan',
+        'user_keputusan',
         'user_verifikasi_adm',
         'tgl_verifikasi_adm',
         'user_verifikasi_payment',
@@ -25,7 +30,8 @@ class Pendaftar extends Model
     protected $casts = [
         'tanggal_daftar' => 'datetime',
         'tgl_verifikasi_adm' => 'datetime',
-        'tgl_verifikasi_payment' => 'datetime'
+        'tgl_verifikasi_payment' => 'datetime',
+        'tgl_keputusan' => 'datetime'
     ];
 
     // Relationships
@@ -62,6 +68,24 @@ class Pendaftar extends Model
     public function berkas()
     {
         return $this->hasMany(PendaftarBerkas::class);
+    }
+
+    // Helper method untuk cek kelengkapan berkas
+    public function getBerkasCompletenessAttribute()
+    {
+        $requiredBerkas = ['ktp', 'kk', 'ijazah', 'foto'];
+        $approvedBerkas = $this->berkas->where('status', 'approved')->pluck('jenis_berkas')->toArray();
+        return count(array_intersect($requiredBerkas, $approvedBerkas));
+    }
+
+    public function pembayarans()
+    {
+        return $this->hasMany(Pembayaran::class);
+    }
+
+    public function pembayaran()
+    {
+        return $this->hasMany(Pembayaran::class);
     }
 
     // Helper methods untuk status

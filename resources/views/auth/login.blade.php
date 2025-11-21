@@ -318,14 +318,14 @@
             <div class="logo-container">
                 <div class="logo">📚</div>
                 <div class="logo-text">
-                    <h1>SPMB DISDIK</h1>
+                    <h1>SPMB BAKNUS 666</h1>
                     <p>Jawa Barat 2025</p>
                 </div>
             </div>
 
             <div class="welcome-text">
                 <h2>Selamat Datang</h2>
-                <p>Sistem Penerimaan Murid Baru Jawa Barat 2025 memberikan kemudahan akses pendidikan berkualitas untuk semua.</p>
+                <p>Sistem Penerimaan Murid Baru Smk Bakti Nusantara 666 2025 memberikan kemudahan akses pendidikan berkualitas untuk semua.</p>
             </div>
 
             <div class="role-selection">
@@ -346,7 +346,7 @@
         <div class="login-right">
             <div class="login-form">
                 <h1 class="login-title">Login</h1>
-                <p class="login-subtitle">Selamat datang di aplikasi SPMB Jawa Barat 2025</p>
+                <p class="login-subtitle">Selamat datang di aplikasi PPDB Smk Bakti Nusantara 666 2025</p>
 
                 <!-- Menampilkan pesan error/success -->
                 @if($errors->any())
@@ -369,12 +369,12 @@
 
                     <div class="form-group">
                         <label for="email" class="form-label">Email</label>
-                        <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="Masukkan email">
+                        <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required autocomplete="username" autofocus placeholder="Masukkan email">
                     </div>
 
                     <div class="form-group">
                         <label for="password" class="form-label">Password</label>
-                        <input id="password" type="password" class="form-control" name="password" required autocomplete="current-password" placeholder="Masukkan password">
+                        <input id="password" type="password" class="form-control" name="password" required autocomplete="new-password" placeholder="Masukkan password">
                     </div>
 
                     <div class="form-group">
@@ -401,8 +401,12 @@
                         <span><strong>Verifikator:</strong> verifikator@ppdb.sch.id</span>
                         <span>Verifikasi data pendaftar</span>
                     </div>
-                    <div class="demo-account" onclick="fillDemo('manajemen@ppdb.sch.id', 'password', 'manajemen')">
-                        <span><strong>Manajemen:</strong> manajemen@ppdb.sch.id</span>
+                    <div class="demo-account" onclick="fillDemo('keuangan@ppdb.sch.id', 'password', 'admin')">
+                        <span><strong>Keuangan:</strong> keuangan@ppdb.sch.id</span>
+                        <span>Verifikasi pembayaran</span>
+                    </div>
+                    <div class="demo-account" onclick="fillDemo('kepsek@ppdb.sch.id', 'password', 'manajemen')">
+                        <span><strong>Kepala Sekolah:</strong> kepsek@ppdb.sch.id</span>
                         <span>Monitoring & laporan</span>
                     </div>
                     <div class="demo-account" onclick="fillDemo('siswa@ppdb.sch.id', 'password', 'siswa')">
